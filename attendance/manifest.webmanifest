@@ -1,0 +1,10 @@
+{
+  "name": "AWLRI QR Attendance",
+  "short_name": "AWLRI Attend",
+  "start_url": "./#/scan",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06050c",
+  "theme_color": "#06050c",
+  "icons": [{ "src": "../shared/assets/favicon.png", "sizes": "128x128", "type": "image/png" }]
+}

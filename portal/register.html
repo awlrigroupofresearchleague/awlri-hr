@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWLRI Registration</title>
+<meta name="theme-color" content="#06050c">
+<link rel="icon" href="../shared/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<header class="public-top"><a href="./"><img src="../shared/assets/logo-white.png" alt="AWLRI"></a><span class="tagline hide-sm">Research<b>•</b>Innovate<b>•</b>Impact</span><span class="spacer"></span><a class="btn sm" href="./#/login">Sign in</a></header>
+<main class="content" style="margin:0 auto;max-width:920px">
+  <div class="page-head"><div class="grow"><div class="kicker">AWLRI Group of Research</div><h1>Student, Intern &amp; Employee Registration</h1>
+    <p>Fill in your details exactly as they should appear on your ID card and offer letter. An administrator will review your registration.</p></div></div>
+  <form id="reg" class="panel" novalidate><div class="bd">
+    <div class="form-section"><h3>Personal details</h3><div class="grid c3">
+      <label class="f"><span>First name <span class="req">*</span></span><input name="firstName" required maxlength="40" autocomplete="given-name"></label>
+      <label class="f"><span>Last name <span class="req">*</span></span><input name="lastName" required maxlength="40" autocomplete="family-name"></label>
+      <label class="f"><span>Full name (automatic)</span><input id="fullName" readonly tabindex="-1"></label>
+      <label class="f"><span>Phone number <span class="req">*</span></span><input name="phone" type="tel" required maxlength="20" placeholder="+91 98765 43210" autocomplete="tel"></label>
+      <label class="f"><span>Email address <span class="req">*</span></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="f"><span>College / Institution <span class="req">*</span></span><input name="college" required maxlength="120"></label>
+      <label class="f" style="grid-column:1/-1"><span>Address (optional)</span><input name="address" maxlength="300" autocomplete="street-address"></label>
+    </div></div>
+    <div class="form-section"><h3>Programme</h3><div class="grid c3">
+      <label class="f"><span>Department <span class="req">*</span></span><input name="department" required maxlength="80" list="depts"><datalist id="depts"><option>Research &amp; Development</option><option>Engineering</option><option>Data Science</option><option>Biotechnology</option><option>Administration</option></datalist></label>
+      <label class="f"><span>Designation <span class="req">*</span></span><input name="designation" required maxlength="80" placeholder="e.g. Research Intern"></label>
+      <label class="f"><span>Internship / Employment type <span class="req">*</span></span><select name="engagementType" required>
+        <option value="">Choose…</option><option>Internship</option><option>Full-time Employment</option><option>Part-time Employment</option><option>Project Trainee</option><option>Course</option><option>Training</option></select></label>
+      <label class="f" style="grid-column:1/-1"><span>Project / Course / Internship name <span class="req">*</span></span><input name="project" required maxlength="120"></label>
+      <label class="f"><span>Start date <span class="req">*</span></span><input name="startDate" type="date" required></label>
+      <label class="f"><span>End date <span class="req">*</span></span><input name="endDate" type="date" required></label>
+      <label class="f"><span>Duration</span><input id="dur" readonly tabindex="-1"></label>
+    </div></div>
+    <div class="form-section"><h3>Photograph <span class="req">*</span></h3>
+      <div class="dropzone"><div class="photo-frame" id="phPrev" style="width:110px;height:132px">No photo</div>
+        <div class="stack grow"><input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+        <span class="hint">Recent passport-style colour photo, face clearly visible, plain background. Used on your ID card.</span></div></div></div>
+    <div class="form-section"><h3>Account</h3><div class="grid c2">
+      <label class="f"><span>Create a password <span class="req">*</span></span><input name="password" type="password" required minlength="8" autocomplete="new-password"><span class="hint">At least 8 characters with letters and numbers. You sign in with your email.</span></label>
+      <label class="f"><span>Repeat password <span class="req">*</span></span><input id="pw2" type="password" required autocomplete="new-password"></label>
+    </div>
+    <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    </div>
+    <label class="row small" style="gap:8px;margin-bottom:16px"><input type="checkbox" id="agree"> I confirm these details are correct and agree that AWLRI stores them for HR, ID card, attendance and certificate purposes.</label>
+    <div id="err" class="notice bad hidden" role="alert"></div>
+    <div class="row end" style="margin-top:14px"><button class="btn primary lg" id="submit" data-busy="Submitting…">Submit registration</button></div>
+  </div></form>
+  <div id="done" class="hidden"></div>
+</main>
+<script src="../shared/config.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+(function () {
+  const A = window.AWLRI, $ = A.$, esc = A.esc;
+  const f = $('#reg');
+  let photo = null;
+  const upd = () => {
+    const d = A.formData(f);
+    $('#fullName').value = [d.firstName, d.lastName].map((s) => s.trim()).filter(Boolean).join(' ');
+    if (d.startDate && d.endDate && d.endDate >= d.startDate) {
+      const days = Math.round((Date.parse(d.endDate) - Date.parse(d.startDate)) / 864e5) + 1;
+      $('#dur').value = days + ' days' + (days >= 28 ? ' (~' + (days / 30.44).toFixed(1) + ' months)' : '');
+    } else $('#dur').value = '';
+  };
+  f.addEventListener('input', upd);
+  $('#photo').onchange = async (e) => {
+    try { photo = await A.readImage(e.target.files[0], 900, 0.9); $('#phPrev').innerHTML = '<img src="' + photo + '" alt="">'; }
+    catch (err) { photo = null; $('#phPrev').textContent = 'No photo'; A.toast(err.message, 'bad'); }
+  };
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const err = $('#err'); err.classList.add('hidden');
+    const d = A.formData(f);
+    const fail = (m) => { err.textContent = m; err.classList.remove('hidden'); err.scrollIntoView({ block: 'center' }); };
+    const req = ['firstName', 'lastName', 'phone', 'email', 'college', 'department', 'designation', 'engagementType', 'project', 'startDate', 'endDate', 'password'];
+    const missing = req.filter((k) => !String(d[k] || '').trim());
+    if (missing.length) return fail('Please fill in all required fields.');
+    if (!photo) return fail('Please add your photograph.');
+    if (d.password !== $('#pw2').value) return fail('The two passwords do not match.');
+    if (!$('#agree').checked) return fail('Please confirm the declaration.');
+    d.photo = photo;
+    await A.busy($('#submit'), async () => {
+      try {
+        const r = await A.api('register', d, { noRedirect: true });
+        f.classList.add('hidden');
+        $('#done').classList.remove('hidden');
+        $('#done').innerHTML = '<div class="panel"><div class="bd stack" style="align-items:flex-start">' +
+          '<div class="kicker">Submitted</div><h1>Thank you, ' + esc(d.firstName) + '</h1>' +
+          '<p>Your registration number is <b class="mono" style="color:var(--accent-2)">' + esc(r.registrationId) + '</b>. Keep it for your records.</p>' +
+          '<p class="muted">An administrator will review it. After approval you can sign in with <b>' + esc(r.username) + '</b> and your password to see your Employee ID, ID card and offer letter.</p>' +
+          '<div class="row"><a class="btn primary" href="./#/login">Sign in</a><a class="btn" href="./#/status">Check status</a></div></div></div>';
+        window.scrollTo(0, 0);
+      } catch (ex) { fail(ex.message); }
+    });
+  };
+})();
+</script>
+</body>
+</html>

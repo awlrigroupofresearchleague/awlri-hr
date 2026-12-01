@@ -6,7 +6,7 @@
  * This URL is not a password. Your data stays protected by the logins.
  */
 window.AWLRI_CONFIG = {
-  API_URL: 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+  API_URL: 'https://script.google.com/macros/s/AKfycbz54-1rrTz2cNXIAkSGKda67tdlv4FnvFW7iTUGy6-TqCnNXQQVPES_1YMLfSgKd8EC/exec',
 
   // Links between the two websites (relative paths work when both are hosted together)
   PORTAL_URL: '../portal/',
